@@ -31,7 +31,7 @@ tasks:
   test:smoke:
     desc: Run the repository's lenient and strict YINI smoke fixtures.
     cmds:
-      - php tools/run-tests.php --testsuite 'Internal smoke tests'
+      - php tools/run-tests.php --testsuite 'Internal smoke tests' --testdox
   test:smoke:shared:
     desc: Run the shared RC7 smoke tests in both modes.
     cmds:

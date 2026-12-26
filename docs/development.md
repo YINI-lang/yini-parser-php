@@ -15,7 +15,7 @@ task check
 | `task check:generated` | Compare checked-in files with fresh ANTLR output. |
 | `task build` | Validate Composer metadata and create a ZIP in `build/`. |
 | `task test` | Run all PHPUnit tests. |
-| `task test:smoke` | Run the repository's lenient and strict YINI smoke fixtures. |
+| `task test:smoke` | Run the internal smoke tests and print the lenient and strict fixture paths. |
 | `task test:smoke:shared` | Run the pinned shared smoke suite in both modes. |
 | `task check` | Run lint, the generated file check, package build, and internal tests. |
 
