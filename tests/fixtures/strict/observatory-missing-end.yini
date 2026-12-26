@@ -1,0 +1,4 @@
+^ Observatory
+dome = "West"
+altitude = 1840
+// This strict test intentionally omits the terminator.

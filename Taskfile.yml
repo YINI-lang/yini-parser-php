@@ -1,0 +1,45 @@
+version: '3'
+
+tasks:
+  default:
+    silent: true
+    cmds:
+      - task --list
+  install:
+    desc: Install PHP dependencies with Composer.
+    cmds:
+      - composer install
+  generate:
+    desc: Generate the PHP parser from the checked-in RC7 grammar.
+    cmds:
+      - php tools/generate.php
+  check:generated:
+    desc: Compare the checked-in parser against fresh ANTLR output.
+    cmds:
+      - php tools/generate.php --check
+  lint:
+    cmds:
+      - php -l src/*.php src/Exception/*.php src/Internal/*.php src/Internal/Generated/*.php tests/*.php tools/*.php
+  build:
+    cmds:
+      - composer validate --strict
+      - composer archive --format=zip --dir=build --file=yini-parser-php
+  test:
+    desc: Run all PHPUnit tests.
+    cmds:
+      - php tools/run-tests.php
+  test:smoke:
+    desc: Run the repository's lenient and strict YINI smoke fixtures.
+    cmds:
+      - php tools/run-tests.php --testsuite 'Internal smoke tests'
+  test:smoke:shared:
+    desc: Run the shared RC7 smoke tests in both modes.
+    cmds:
+      - yini-test-suite smoke --all-modes --adapter php tools/yini-test-adapter.php --input '{input}' --mode '{mode}'
+  check:
+    desc: Run the build, regeneration check, and internal tests.
+    cmds:
+      - task: lint
+      - task: check:generated
+      - task: build
+      - task: test

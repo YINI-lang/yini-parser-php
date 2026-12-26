@@ -1,0 +1,3 @@
+^ Cinema
+// This list is invalid because it has an empty slot.
+screens = ['Maple',, 'Juniper']

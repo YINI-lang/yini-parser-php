@@ -1,5 +1,8 @@
 
 /vendor/*
+/.yini-test-deps/
+/.phpunit.cache/
+/build/
 /config/app.php
 
 /logs/*

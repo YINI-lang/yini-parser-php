@@ -1,0 +1,11 @@
+@yini strict
+^ Depot
+name = "Birch Yard"
+inventory = {}
+serviceNotes = []
+
+^^ Track
+number = 16
+limits = { speed: 25, length: 92.5 }
+sign = E"Wash\nBay"
+/END

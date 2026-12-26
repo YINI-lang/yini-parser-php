@@ -1,0 +1,12 @@
+@yini
+; The recorder can start with factory settings.
+stationId = 'fjord-07'
+
+^ Recorder
+interval = 45
+enabled = yes
+channels = ['wind', 'rain',]
+offsets = { wind: -1.25, rain: null }
+
+^ Export
+format = "csv"
