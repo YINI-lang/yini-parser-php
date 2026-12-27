@@ -2,6 +2,12 @@
 <phpunit bootstrap="vendor/autoload.php" cacheDirectory=".phpunit.cache"
          failOnWarning="true" failOnDeprecation="true">
     <testsuites>
+        <testsuite name="Unit tests">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Integration tests">
+            <directory>tests/Integration</directory>
+        </testsuite>
         <testsuite name="Internal smoke tests">
             <file>tests/SmokeTest.php</file>
         </testsuite>

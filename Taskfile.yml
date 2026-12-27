@@ -19,7 +19,9 @@ tasks:
       - php tools/generate.php --check
   lint:
     cmds:
-      - php -l src/*.php src/Exception/*.php src/Internal/*.php src/Internal/Generated/*.php tests/*.php tools/*.php
+      - >-
+        php -l src/*.php src/Exception/*.php src/Internal/*.php src/Internal/Generated/*.php
+        tests/*.php tests/Unit/*.php tests/Integration/*.php tools/*.php
   build:
     cmds:
       - composer validate --strict
@@ -28,6 +30,10 @@ tasks:
     desc: Run all PHPUnit tests.
     cmds:
       - php tools/run-tests.php
+  test:unit:
+    desc: Run the PHPUnit unit tests for number, string, and identifier decoding.
+    cmds:
+      - php tools/run-tests.php --testsuite 'Unit tests'
   test:smoke:
     desc: Run the repository's lenient and strict YINI smoke fixtures.
     cmds:
