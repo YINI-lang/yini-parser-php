@@ -29,6 +29,16 @@ Lenient mode is the default. Strict mode requires a single top-level section and
 
 ---
 
+## Dependencies
+
+- **ANTLR4 PHP runtime** runs the parser code generated from the YINI grammar. It helps recognize the syntax of a YINI document. Composer installs the runtime and `psr/log`, the logging interface it uses.
+- **PHP’s `mbstring` extension** helps the parser read UTF-8 text, decode Unicode escapes, and report character positions.
+- **64-bit PHP** lets the parser represent the full range of YINI integers exactly.
+
+The package includes the generated PHP code. Java runs the ANTLR4 generator when maintainers regenerate that code, and PHPUnit runs the project’s tests.
+
+---
+
 ## Development and testing
 
 The project has local smoke tests and a separate GitHub Actions workflow for the shared RC7 smoke suite on PHP 8.3, 8.4, 8.5, and 8.6. For setup, commands, and grammar regeneration, see the contributor guides. [Development guide](docs/development.md) · [Maintainer guide](docs/Maintainer.Doc.md)
